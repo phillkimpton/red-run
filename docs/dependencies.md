@@ -35,10 +35,10 @@ your PATH points. Run `bash preflight.sh` to verify.
 | Tool | Skills | Install |
 |------|--------|---------|
 | nmap | network-recon | `sudo apt install nmap` (also in Docker, but useful locally) |
-| nuclei | network-recon, web-discovery | `go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest` |
-| httpx | network-recon, web-discovery | `go install github.com/projectdiscovery/httpx/cmd/httpx@latest` |
-| NetExec (nxc) | network-recon, ad-discovery, credential-dumping, kerberos-roasting, pass-the-hash, password-spraying, smb-exploitation, many AD skills | `pipx install netexec` |
-| enum4linux-ng | network-recon, password-spraying | `pipx install enum4linux-ng` |
+| nuclei | network-recon, web-discovery | `sudo apt install nuclei` (Kali) or `go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest` |
+| httpx | network-recon, web-discovery | `sudo apt install httpx-toolkit` (Kali; the plain `httpx` apt/pip package is a different Python HTTP library) or `go install github.com/projectdiscovery/httpx/cmd/httpx@latest` |
+| NetExec (nxc) | network-recon, ad-discovery, credential-dumping, kerberos-roasting, pass-the-hash, password-spraying, smb-exploitation, many AD skills | `sudo apt install netexec` (Kali) or `pipx install netexec` |
+| enum4linux-ng | network-recon, password-spraying | `sudo apt install enum4linux-ng` (Kali) or `pipx install enum4linux-ng` |
 | manspider | ad-discovery, gpo-abuse | `pipx install manspider` |
 | snmpwalk | network-recon | `sudo apt install snmp` |
 | onesixtyone | network-recon | `sudo apt install onesixtyone` |
@@ -47,18 +47,17 @@ your PATH points. Run `bash preflight.sh` to verify.
 
 | Tool | Skills | Install |
 |------|--------|---------|
-| ffuf | web-discovery | `go install github.com/ffuf/ffuf/v2@latest` |
+| ffuf | web-discovery | `sudo apt install ffuf` (Kali) or `go install github.com/ffuf/ffuf/v2@latest` |
 | Burp Suite | web-discovery, most web exploitation skills | Optional but recommended for proxy capture; install from PortSwigger packages or tarball |
 | sqlmap | sql-injection-union, sql-injection-error, sql-injection-blind, sql-injection-stacked | `sudo apt install sqlmap` |
-| wpscan | web-discovery | `sudo gem install wpscan` |
+| wpscan | web-discovery | `sudo apt install wpscan` (Kali) or `sudo gem install wpscan` |
 | git-dumper | web-discovery, command-injection | `pipx install git-dumper` |
 | arjun | web-discovery | `pipx install arjun` |
 | paramspider | web-discovery | `pipx install paramspider` |
 | commix | command-injection | `sudo apt install commix` or git clone |
-| dalfox | xss-reflected | `go install github.com/hahwul/dalfox/v2@latest` |
+| dalfox | xss-reflected | `sudo apt install dalfox` (Kali) or `go install github.com/hahwul/dalfox/v2@latest` |
 | XSStrike | xss-reflected | `git clone https://github.com/s0md3v/XSStrike.git` |
 | sstimap | ssti-jinja2, ssti-freemarker, ssti-twig | `pipx install sstimap` |
-| tplmap | ssti-jinja2, ssti-freemarker, ssti-twig | `git clone https://github.com/epinna/tplmap.git` |
 | TInjA | ssti-jinja2, ssti-freemarker, ssti-twig | `go install github.com/Hackmanit/TInjA@latest` |
 | Fenjing | ssti-jinja2 | `pipx install fenjing` |
 | ssrfmap | ssrf | `git clone https://github.com/swisskyrepo/SSRFmap.git` |
@@ -78,7 +77,6 @@ your PATH points. Run `bash preflight.sh` to verify.
 | ysoserial.net | deserialization-dotnet | Download from [GitHub releases](https://github.com/pwntester/ysoserial.net) (Windows) |
 | marshalsec | deserialization-java | `git clone https://github.com/mbechler/marshalsec.git` + `mvn package` |
 | phpggc | deserialization-php | `git clone https://github.com/ambionics/phpggc.git` |
-| jexboss | deserialization-java | `git clone https://github.com/joaomatosf/jexboss.git` |
 | Blacklist3r | deserialization-dotnet | Download from GitHub (Windows) |
 | badsecrets | deserialization-dotnet | `pipx install badsecrets` |
 
@@ -86,9 +84,9 @@ your PATH points. Run `bash preflight.sh` to verify.
 
 | Tool | Skills | Install |
 |------|--------|---------|
-| BloodHound CE | ad-discovery, acl-abuse, kerberos-delegation, gpo-abuse | `pipx install bloodhound` (collector: `bloodhound-python`) |
-| rusthound-ce | ad-discovery | Download from [GitHub releases](https://github.com/NH-RED-TEAM/RustHound-CE) |
-| Certipy | adcs-template-abuse, adcs-access-and-relay, adcs-persistence, acl-abuse, ad-discovery | `pipx install certipy-ad` |
+| BloodHound CE | ad-discovery, acl-abuse, kerberos-delegation, gpo-abuse | `sudo apt install bloodhound.py` (Kali; provides the `bloodhound-python` collector) or `pipx install bloodhound` |
+| rusthound-ce | ad-discovery | Download from [GitHub releases](https://github.com/g0h4n/RustHound-CE) |
+| Certipy | adcs-template-abuse, adcs-access-and-relay, adcs-persistence, acl-abuse, ad-discovery | `sudo apt install certipy-ad` (Kali) or `pipx install certipy-ad` |
 | bloodyAD | ad-discovery, acl-abuse, credential-dumping, kerberos-delegation, gpo-abuse, trust-attacks | `pipx install bloodyad` |
 | kerbrute | password-spraying | Download from [GitHub releases](https://github.com/ropnop/kerbrute) |
 | pywhisker | acl-abuse | `pipx install pywhisker` |
@@ -131,7 +129,6 @@ your PATH points. Run `bash preflight.sh` to verify.
 | iodine | pivoting-tunneling | `sudo apt install iodine` |
 | FRP | pivoting-tunneling | Download from [GitHub releases](https://github.com/fatedier/frp) |
 | neo-reGeorg | pivoting-tunneling | `git clone https://github.com/L-codes/Neo-reGeorg` |
-| rpivot | pivoting-tunneling | `git clone https://github.com/klsecservices/rpivot` |
 | Metasploit | pivoting-tunneling, smb-exploitation, windows-kernel-exploits, windows-token-impersonation | `sudo apt install metasploit-framework` |
 
 ### Credential recovery
@@ -220,7 +217,6 @@ Agents will not download these — they expect them pre-staged.
 | WinPEAS (winpeas.exe) | windows-discovery | [GitHub releases](https://github.com/peass-ng/PEASS-ng) |
 | Seatbelt | windows-discovery | [GitHub](https://github.com/GhostPack/Seatbelt) (compile with VS) |
 | PrivescCheck | windows-discovery | [GitHub](https://github.com/itm4n/PrivescCheck) |
-| PowerUp | windows-discovery, windows-service-dll-abuse, windows-uac-bypass | Part of [PowerSploit](https://github.com/PowerShellMafia/PowerSploit) |
 | RunasCs.exe | credential context enumeration (run commands as another user) | [GitHub releases](https://github.com/antonioCoco/RunasCs) |
 | Rubeus | kerberos-ticket-forging, kerberos-delegation, pass-the-hash, trust-attacks, ad-persistence | [GitHub](https://github.com/GhostPack/Rubeus) (compile with VS) |
 | mimikatz | ad-persistence, credential-dumping, pass-the-hash, kerberos-ticket-forging, windows-credential-harvesting, windows-token-impersonation | [GitHub releases](https://github.com/gentilkiwi/mimikatz) |
@@ -230,7 +226,6 @@ Agents will not download these — they expect them pre-staged.
 | SharpSCCM | sccm-exploitation | [GitHub](https://github.com/Mayyhem/SharpSCCM) (compile with VS) |
 | Certify | adcs-template-abuse, adcs-access-and-relay | [GitHub](https://github.com/GhostPack/Certify) (compile with VS) |
 | ForgeCert | ad-persistence, adcs-persistence | [GitHub](https://github.com/GhostPack/ForgeCert) (compile with VS) |
-| JuicyPotato | windows-token-impersonation | [GitHub releases](https://github.com/ohpe/juicy-potato) (x64 only) |
 | JuicyPotatoNG | windows-token-impersonation | [GitHub releases](https://github.com/antonioCoco/JuicyPotatoNG) |
 | PrintSpoofer | windows-token-impersonation | [GitHub releases](https://github.com/itm4n/PrintSpoofer) (x64 + x86) |
 | GodPotato | windows-token-impersonation | [GitHub releases](https://github.com/BeichenDream/GodPotato) (NET4 + NET35) |
@@ -243,15 +238,38 @@ Agents will not download these — they expect them pre-staged.
 **Potato binaries staging:** Pre-download to `/usr/share/windows-binaries/potatoes/` so agents
 can find and transfer them during engagements. Run `bash preflight.sh --target-tools` to check.
 
+These binaries run as SYSTEM on target hosts, so pin the release versions and
+verify each download before trusting it. The pinned versions and SHA256 values
+below were captured on 2026-11-29 from the GitHub release assets (GitHub release
+assets are immutable, so a changed hash means the file changed or the download
+was tampered with).
+
 ```bash
 sudo mkdir -p /usr/share/windows-binaries/potatoes && cd /usr/share/windows-binaries/potatoes
+
+# Pinned release versions (do not switch to unpinned/@latest downloads)
 sudo curl -sLO https://github.com/BeichenDream/GodPotato/releases/download/V1.20/GodPotato-NET4.exe
 sudo curl -sLO https://github.com/BeichenDream/GodPotato/releases/download/V1.20/GodPotato-NET35.exe
 sudo curl -sLO https://github.com/itm4n/PrintSpoofer/releases/download/v1.0/PrintSpoofer64.exe
 sudo curl -sLO https://github.com/itm4n/PrintSpoofer/releases/download/v1.0/PrintSpoofer32.exe
-sudo curl -sLO https://github.com/antonioCoco/JuicyPotatoNG/releases/download/v1.1/JuicyPotatoNG.zip && sudo unzip -o JuicyPotatoNG.zip && sudo rm JuicyPotatoNG.zip
+sudo curl -sLO https://github.com/antonioCoco/JuicyPotatoNG/releases/download/v1.1/JuicyPotatoNG.zip
 sudo curl -sLO https://github.com/tylerdotrar/SigmaPotato/releases/download/v1.2.6/SigmaPotato.exe
 sudo curl -sLO https://github.com/BeichenDream/PrintNotifyPotato/releases/download/v1.00/PrintNotifyPotato-NET46.exe
+
+# Verify SHA256 before use — aborts if any file fails to match
+sudo tee SHA256SUMS >/dev/null <<'SUMS'
+9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28  GodPotato-NET4.exe
+3027a212272957298bf4d32505370fa63fb162d6a6a6ec091af9d7626317a858  GodPotato-NET35.exe
+8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d  PrintSpoofer64.exe
+47c9eff8142490a2c341701aab7aaebc355eed1540eed534a8317dd1e65614b2  PrintSpoofer32.exe
+8e455ba6a2c90627cc6cb38b17b974db6251c1ec763cb83eeba28897031aa409  JuicyPotatoNG.zip
+ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506  SigmaPotato.exe
+95b115038debcff42c6fe6cf1a89e4072b3e03f360ef62460cffcf7f5f4bdda7  PrintNotifyPotato-NET46.exe
+SUMS
+sha256sum -c SHA256SUMS
+
+# Only unzip JuicyPotatoNG after its archive passes verification above
+sudo unzip -o JuicyPotatoNG.zip && sudo rm JuicyPotatoNG.zip
 ```
 | Watson | windows-kernel-exploits, windows-discovery | [GitHub](https://github.com/rasta-mouse/Watson) (compile with VS) |
 | WES-NG | windows-kernel-exploits, windows-discovery | `pipx install wesng` (runs on attackbox, analyzes systeminfo output) |
@@ -260,27 +278,50 @@ sudo curl -sLO https://github.com/BeichenDream/PrintNotifyPotato/releases/downlo
 | SessionGopher | windows-credential-harvesting | [GitHub](https://github.com/Arvanaghi/SessionGopher) |
 | ADFSDump | ad-persistence | [GitHub](https://github.com/mandiant/ADFSDump) |
 | MalSCCM | sccm-exploitation | [GitHub](https://github.com/nettitude/MalSCCM) |
-| PowerView | ad-discovery, acl-abuse, kerberos-roasting, gpo-abuse, trust-attacks | Part of [PowerSploit](https://github.com/PowerShellMafia/PowerSploit) |
 | Invoke-PowerShellTcp.ps1 | orchestrator (reverse shells) | Part of [nishang](https://github.com/samratashok/nishang) |
 | accesschk | windows-service-dll-abuse, windows-discovery | [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk) |
 | procdump | windows-token-impersonation | [Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/procdump) |
 
+## Legacy / only if targeting pre-2019 or old systems
+
+These tools were moved out of the active lists above. They are archived,
+Python 2-era, or superseded on modern targets by tooling already staged in this
+stack. Keep them only if an engagement specifically targets old or pre-2019
+systems; otherwise use the listed replacement. Nothing here is deleted, so you
+can decide per tool.
+
+| Tool | Was listed under | Why moved | Use instead |
+|------|------------------|-----------|-------------|
+| PowerUp | Windows target tools | Part of [PowerSploit](https://github.com/PowerShellMafia/PowerSploit), archived Aug 2020 | PrivescCheck / WinPEAS (already staged) |
+| PowerView | Windows target tools | Part of [PowerSploit](https://github.com/PowerShellMafia/PowerSploit), archived Aug 2020 | A maintained PowerView fork, SharpView, or BloodHound CE (already in stack) |
+| JuicyPotato (classic) | Windows token impersonation | [ohpe/juicy-potato](https://github.com/ohpe/juicy-potato) does not work on Windows 10 1809 / Server 2019+ | JuicyPotatoNG / PrintSpoofer / GodPotato / SigmaPotato (already staged) |
+| rpivot | Pivoting and tunneling | [klsecservices/rpivot](https://github.com/klsecservices/rpivot), last commit 2018, Python 2 | chisel + ligolo-ng (already in stack) |
+| tplmap | Web application testing | [epinna/tplmap](https://github.com/epinna/tplmap), Python 2, dormant | SSTImap + TInjA (already listed) |
+| jexboss | Deserialization | [joaomatosf/jexboss](https://github.com/joaomatosf/jexboss), last release 2020, Python 2-era (niche JBoss) | Metasploit JBoss modules or manual exploitation if targeting JBoss |
+
 ## Quick setup (Kali)
 
-Most tools are pre-installed on Kali Linux. This covers the common gaps:
+Most tools are pre-installed on Kali Linux. This covers the common gaps.
+
+Prefer `apt` for anything Kali packages, so the tools stay current with
+`apt upgrade` instead of drifting independently. `go install ...@latest` and
+unpinned `git clone`s pull HEAD, so a later re-run can fetch different code than
+the first run; pin a tag or commit when you need a repeatable build.
 
 ```bash
-# Go tools
-go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
-go install github.com/projectdiscovery/httpx/cmd/httpx@latest
-go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest
-go install github.com/ffuf/ffuf/v2@latest
-go install github.com/hahwul/dalfox/v2@latest
+# Apt packages — preferred on Kali so tools update with `apt upgrade`.
+# httpx-toolkit is ProjectDiscovery's httpx (plain `httpx` is a Python library).
+sudo apt install -y \
+    nuclei httpx-toolkit ffuf dalfox netexec enum4linux-ng impacket-scripts \
+    sqlmap wpscan certipy-ad bloodhound.py \
+    seclists mingw-w64 golang-go hashcat john hydra \
+    sshuttle proxychains4 autossh iodine tmux jq ldap-utils \
+    libimage-exiftool-perl default-jdk exploitdb
 
-# Python tools (pipx)
-pipx install impacket
-pipx install netexec
-pipx install certipy-ad
+# Go tools (not packaged in the Kali apt repo)
+go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest
+
+# Python tools (pipx) — not in the Kali apt repo
 pipx install bloodyad
 pipx install manspider
 pipx install git-dumper
@@ -290,13 +331,13 @@ pipx install sstimap
 pipx install gpohound
 pipx install wesng
 
-# Apt packages (if not already on Kali)
-sudo apt install -y seclists mingw-w64 golang-go hashcat john hydra \
-    sshuttle proxychains4 autossh iodine tmux jq ldap-utils \
-    libimage-exiftool-perl default-jdk exploitdb
-
 # Git repos — clone wherever you like, then add scripts to $PATH
-# (e.g., symlink main scripts into ~/.local/bin/)
+# (e.g., symlink main scripts into ~/.local/bin/).
+# Re-running bare `git clone` fails on repos you already have. To make this
+# block re-runnable (clone first time, fast-forward after), use a helper:
+#   clone_or_pull() { d=$(basename "$1" .git); \
+#     { [ -d "$d/.git" ] && git -C "$d" pull --ff-only; } || git clone "$1"; }
+# then call it per repo, e.g.: clone_or_pull https://github.com/dirkjanm/krbrelayx
 git clone https://github.com/dirkjanm/krbrelayx
 git clone https://github.com/dirkjanm/PKINITtools
 git clone https://github.com/topotam/PetitPotam
@@ -312,11 +353,12 @@ git clone https://github.com/frohoff/ysoserial       # needs mvn build
 git clone https://github.com/mbechler/marshalsec      # needs mvn build
 git clone https://github.com/swisskyrepo/SSRFmap
 git clone https://github.com/s0md3v/XSStrike
-git clone https://github.com/epinna/tplmap
 git clone https://github.com/wallarm/jwt-secrets
 
 # Download binary releases and add to $PATH
 # kerbrute, pspy, linpeas, winpeas, chisel (agent builds),
-# ligolo-ng (agent builds), GodPotato, PrintSpoofer, JuicyPotato,
-# CDK, deepce — download from their GitHub releases pages
+# ligolo-ng (agent builds), GodPotato, PrintSpoofer, JuicyPotatoNG,
+# CDK, deepce — download from their GitHub releases pages.
+# Stage the Windows potato .exe set with SHA256 verification using the
+# "Potato binaries staging" block above rather than ad-hoc downloads.
 ```

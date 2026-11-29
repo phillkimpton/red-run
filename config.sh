@@ -214,14 +214,15 @@ if [[ "$shell_backend" == "sliver" && -f "$MCP_JSON" ]]; then
         # Insert sliver-server SSE entry after shell-server
         python3 -c "
 import json, sys
-with open('$MCP_JSON') as f:
+path = sys.argv[1]
+with open(path) as f:
     cfg = json.load(f)
 cfg['mcpServers']['sliver-server'] = {'type': 'sse', 'url': 'http://127.0.0.1:8023/sse'}
-with open('$MCP_JSON', 'w') as f:
+with open(path, 'w') as f:
     json.dump(cfg, f, indent=2)
     f.write('\n')
 print('  sliver-server added to .mcp.json')
-" 2>&1
+" "$MCP_JSON" 2>&1
         echo "  Note: restart Claude Code session for MCP changes to take effect."
     else
         echo "  sliver-server already in .mcp.json"
@@ -233,8 +234,9 @@ print('  sliver-server added to .mcp.json')
         if ! grep -q '"mcp__sliver-server__\*"' "$SETTINGS_JSON"; then
             echo "Adding sliver-server to allowedTools in settings.json..."
             python3 -c "
-import json
-with open('$SETTINGS_JSON') as f:
+import json, sys
+path = sys.argv[1]
+with open(path) as f:
     cfg = json.load(f)
 allow = cfg.get('permissions', {}).get('allow', [])
 entry = 'mcp__sliver-server__*'
@@ -246,11 +248,11 @@ if entry not in allow:
         idx = len(allow)
     allow.insert(idx, entry)
     cfg.setdefault('permissions', {})['allow'] = allow
-    with open('$SETTINGS_JSON', 'w') as f:
+    with open(path, 'w') as f:
         json.dump(cfg, f, indent=2)
         f.write('\n')
     print('  sliver-server added to allowedTools')
-" 2>&1
+" "$SETTINGS_JSON" 2>&1
         else
             echo "  sliver-server already in allowedTools"
         fi
